@@ -24,7 +24,7 @@ cp .env.example .env.local
 pnpm dev
 ```
 
-Open `http://localhost:3000/admin`. The route requires a signed-in administrator; this project does not expose a public demo dashboard containing real account or license information.
+Open `http://localhost:3000/admin`. The route requires a signed-in administrator. `/admin-preview` is a read-only visual preview with clearly labeled sample metrics and no account data.
 
 Configure these environment variables in `.env.local` and the deployment environment:
 
@@ -49,6 +49,7 @@ Administrative actions are checked in server code and in protected database func
 ## Project map
 
 - `src/app/admin`: dashboard and admin pages
+- `src/app/admin-preview`: read-only dashboard preview
 - `src/components/admin`: admin navigation, forms, tables, MFA, and charts
 - `src/features/admin`: server queries, actions, validation schemas
 - `src/lib/supabase`: request-scoped auth/database clients and access checks
