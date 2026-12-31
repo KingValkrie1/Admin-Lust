@@ -127,7 +127,8 @@ export function AdminNav({ profile, preview = false }: { profile: Pick<Profile, 
 
   return (
     <>
-      <aside className="admin-glass mx-auto mt-3 flex w-full max-w-[1500px] items-center justify-between gap-3 rounded-2xl p-3 sm:p-4 lg:sticky lg:top-4 lg:mt-4 lg:h-[calc(100vh-2rem)] lg:items-stretch lg:justify-start lg:flex-col lg:gap-4 lg:p-5">
+      <div aria-hidden="true" className="h-20 lg:hidden" />
+      <aside className="admin-glass fixed inset-x-3 top-3 z-50 mx-auto mt-0 flex w-auto max-w-[1500px] items-center justify-between gap-3 rounded-2xl p-3 sm:p-4 lg:sticky lg:inset-x-auto lg:top-4 lg:mt-4 lg:w-full lg:items-stretch lg:justify-start lg:flex-col lg:gap-4 lg:p-5">
         <Link href={preview ? "/admin-preview" : "/admin"} className="min-w-0 shrink-0 lg:pb-1">
           <span className="block truncate text-[11px] font-semibold uppercase tracking-[.19em] text-pink-300 sm:tracking-[.24em]">LustGameMod</span>
           <span className="mt-1 block text-xs text-white/50">Admin Console</span>
