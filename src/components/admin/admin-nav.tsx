@@ -107,13 +107,13 @@ export function AdminNav({ profile, preview = false }: { profile: Pick<Profile, 
         <h2 className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[.16em] text-white/35">{group.title}</h2>
         <div className="grid gap-1">
           {group.items.map(({ label, href, icon: Icon }) => {
-            const active = isCurrent(pathname, href) || (preview && href === "/admin/notifications" && pathname === "/admin-preview/inbox") || (preview && href === "/admin/games" && pathname === "/admin-preview/games") || (preview && href === "/admin/categories" && pathname === "/admin-preview/categories");
+            const active = isCurrent(pathname, href) || (preview && href === "/admin/notifications" && pathname === "/admin-preview/inbox") || (preview && href === "/admin/games" && pathname === "/admin-preview/games") || (preview && href === "/admin/categories" && pathname === "/admin-preview/categories") || (preview && href === "/admin/licenses" && pathname === "/admin-preview/licenses");
             const className = `group flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm transition-colors ${active ? "border border-pink-300/15 bg-pink-300/[.09] text-pink-100" : "border border-transparent text-white/65 hover:border-white/[.06] hover:bg-white/[.04] hover:text-white"}`;
             const content = <><Icon aria-hidden="true" size={17} className={active ? "text-pink-200" : "text-white/40 group-hover:text-pink-200"} /><span className="min-w-0 flex-1">{label}</span>{active && <ChevronRight aria-hidden="true" size={14} className="text-pink-200/70" />}</>;
 
             if (preview) {
-              if (href === "/admin/notifications" || href === "/admin/games" || href === "/admin/categories") {
-                const target = href === "/admin/notifications" ? "/admin-preview/inbox" : href === "/admin/games" ? "/admin-preview/games" : "/admin-preview/categories";
+              if (href === "/admin/notifications" || href === "/admin/games" || href === "/admin/categories" || href === "/admin/licenses") {
+                const target = href === "/admin/notifications" ? "/admin-preview/inbox" : href === "/admin/games" ? "/admin-preview/games" : href === "/admin/categories" ? "/admin-preview/categories" : "/admin-preview/licenses";
                 return <Link key={href} aria-current={pathname === target ? "page" : undefined} onClick={() => setDrawerOpen(false)} className={className} href={target}>{content}</Link>;
               }
               return <div key={href} aria-disabled="true" className={`${className} cursor-not-allowed opacity-60`}>{content}</div>;
