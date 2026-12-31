@@ -5,3 +5,9 @@
 .admin-nav-link:hover, .admin-nav-link[aria-current="page"] { background: rgb(236 72 153 / 10%); border-color: rgb(236 72 153 / 18%); color: #fbcfe8; }
 @media (prefers-reduced-motion: reduce) { .admin-nav-link { transition: none; } }
 @supports not ((backdrop-filter: blur(1px))) { .admin-glass { background: #141417; } }
+
+.admin-mobile-drawer-backdrop { animation: admin-backdrop-in .22s ease-out both; }
+.admin-mobile-drawer-panel { animation: admin-drawer-in .3s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes admin-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes admin-drawer-in { from { opacity: .75; transform: translateX(-100%); } to { opacity: 1; transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .admin-mobile-drawer-backdrop, .admin-mobile-drawer-panel { animation: none; } }

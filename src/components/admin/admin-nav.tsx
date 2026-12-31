@@ -107,13 +107,14 @@ export function AdminNav({ profile, preview = false }: { profile: Pick<Profile, 
         <h2 className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[.16em] text-white/35">{group.title}</h2>
         <div className="grid gap-1">
           {group.items.map(({ label, href, icon: Icon }) => {
-            const active = isCurrent(pathname, href) || (preview && href === "/admin/notifications" && pathname === "/admin-preview/inbox");
+            const active = isCurrent(pathname, href) || (preview && href === "/admin/notifications" && pathname === "/admin-preview/inbox") || (preview && href === "/admin/games" && pathname === "/admin-preview/games");
             const className = `group flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm transition-colors ${active ? "border border-pink-300/15 bg-pink-300/[.09] text-pink-100" : "border border-transparent text-white/65 hover:border-white/[.06] hover:bg-white/[.04] hover:text-white"}`;
             const content = <><Icon aria-hidden="true" size={17} className={active ? "text-pink-200" : "text-white/40 group-hover:text-pink-200"} /><span className="min-w-0 flex-1">{label}</span>{active && <ChevronRight aria-hidden="true" size={14} className="text-pink-200/70" />}</>;
 
             if (preview) {
-              if (href === "/admin/notifications") {
-                return <Link key={href} aria-current={pathname === "/admin-preview/inbox" ? "page" : undefined} onClick={() => setDrawerOpen(false)} className={className} href="/admin-preview/inbox">{content}</Link>;
+              if (href === "/admin/notifications" || href === "/admin/games") {
+                const target = href === "/admin/notifications" ? "/admin-preview/inbox" : "/admin-preview/games";
+                return <Link key={href} aria-current={pathname === target ? "page" : undefined} onClick={() => setDrawerOpen(false)} className={className} href={target}>{content}</Link>;
               }
               return <div key={href} aria-disabled="true" className={`${className} cursor-not-allowed opacity-60`}>{content}</div>;
             }
@@ -157,14 +158,14 @@ export function AdminNav({ profile, preview = false }: { profile: Pick<Profile, 
       </aside>
 
       {drawerOpen && (
-        <div className="fixed inset-0 z-[70] lg:hidden">
-          <button type="button" aria-label="Close admin menu" onClick={() => setDrawerOpen(false)} className="absolute inset-0 bg-black/65 backdrop-blur-[2px]" />
+        <div className="admin-mobile-drawer fixed inset-0 z-[70] lg:hidden">
+          <button type="button" aria-label="Close admin menu" onClick={() => setDrawerOpen(false)} className="admin-mobile-drawer-backdrop absolute inset-0 bg-black/65 backdrop-blur-[2px]" />
           <section
             id="admin-mobile-drawer"
             role="dialog"
             aria-modal="true"
             aria-label="Admin navigation"
-            className="admin-glass absolute inset-y-0 left-0 flex w-[min(88vw,370px)] flex-col rounded-none border-y-0 border-l-0 p-4 shadow-2xl shadow-black/40"
+            className="admin-glass admin-mobile-drawer-panel absolute inset-y-0 left-0 flex w-[min(88vw,370px)] flex-col rounded-none border-y-0 border-l-0 p-4 shadow-2xl shadow-black/40"
           >
             <header className="flex items-center justify-between border-b border-white/[.08] pb-4">
               <div>
