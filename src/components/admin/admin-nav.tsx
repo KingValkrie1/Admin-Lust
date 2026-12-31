@@ -21,6 +21,7 @@ import {
   ScrollText,
 } from "lucide-react";
 import type { Profile } from "@/lib/supabase/server";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const groups = [
   {
@@ -131,18 +132,21 @@ export function AdminNav({ profile, preview = false }: { profile: Pick<Profile, 
           <span className="mt-1 block text-xs text-white/50">Admin Console</span>
         </Link>
 
-        <button
-          ref={menuButtonRef}
-          type="button"
-          aria-label="Open admin menu"
-          aria-expanded={drawerOpen}
-          aria-controls="admin-mobile-drawer"
-          onClick={() => setDrawerOpen(true)}
-          className="admin-nav-link inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-3 text-sm font-medium text-white/85 lg:hidden"
-        >
-          <Menu aria-hidden="true" size={17} className="text-pink-200" />
-          Menu
-        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          <ThemeToggle />
+          <button
+            ref={menuButtonRef}
+            type="button"
+            aria-label="Open admin menu"
+            aria-expanded={drawerOpen}
+            aria-controls="admin-mobile-drawer"
+            onClick={() => setDrawerOpen(true)}
+            className="admin-nav-link inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl px-3 text-sm font-medium text-white/85 lg:hidden"
+          >
+            <Menu aria-hidden="true" size={17} className="text-pink-200" />
+            Menu
+          </button>
+        </div>
 
         <nav aria-label="Admin navigation" className="hidden min-h-0 flex-1 overflow-y-auto pr-1 lg:block">
           {preview && <p className="mb-4 rounded-xl border border-white/[.07] bg-white/[.025] px-3 py-2 text-[11px] leading-4 text-white/40">Connect Supabase to activate these sections.</p>}
