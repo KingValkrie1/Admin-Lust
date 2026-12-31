@@ -308,6 +308,7 @@ html[data-theme="light"] .admin-liquid-shell [class*="text-amber-"] { color: #76
 html[data-theme="light"] .admin-liquid-shell [class*="text-sky-"] { color: #15566c !important; }
 html[data-theme="light"] .admin-liquid-shell [class*="text-emerald-"] { color: #205b39 !important; }
 html[data-theme="light"] .admin-liquid-shell [class*="text-violet-"] { color: #573b86 !important; }
+html[data-theme="light"] .admin-liquid-shell [class*="text-rose-"] { color: #8a2834 !important; }
 html[data-theme="light"] .admin-liquid-shell [class*="text-[8px]"],
 html[data-theme="light"] .admin-liquid-shell [class*="text-[9px]"],
 html[data-theme="light"] .admin-liquid-shell [class*="text-[10px]"],
