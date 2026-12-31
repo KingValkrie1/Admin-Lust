@@ -255,11 +255,15 @@ html[data-theme="light"] body:has(.admin-liquid-shell) {
   color-scheme: light;
   color: #1b1d2b;
   background-color: #eef0f5;
-  background-image: url("/water.jpg");
-  background-position: center;
+  background-image:
+    radial-gradient(circle 250px at 12% 16%, rgba(235, 92, 157, .42) 0 24%, rgba(235, 92, 157, .2) 56%, transparent 100%),
+    radial-gradient(circle 290px at 87% 22%, rgba(101, 160, 235, .44) 0 24%, rgba(101, 160, 235, .2) 56%, transparent 100%),
+    radial-gradient(circle 270px at 58% 88%, rgba(164, 112, 224, .38) 0 24%, rgba(164, 112, 224, .18) 56%, transparent 100%),
+    url("/water.jpg");
+  background-position: center, center, center, center;
   background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
+  background-size: auto, auto, auto, cover;
+  background-attachment: fixed, fixed, fixed, fixed;
 }
 html[data-theme="light"] .public-profile,
 html[data-theme="light"] .admin-liquid-shell { color: #1b1d2b; }
@@ -267,11 +271,11 @@ html[data-theme="light"] .admin-liquid-shell { background: transparent !importan
 
 html[data-theme="light"] .public-profile .profile-hero,
 html[data-theme="light"] .admin-liquid-shell .admin-glass {
-  background: linear-gradient(135deg, rgba(255,255,255,.42), rgba(255,255,255,.14) 45%, rgba(255,255,255,.3));
+  background: linear-gradient(135deg, rgba(255,255,255,.22), rgba(255,255,255,.06) 45%, rgba(255,255,255,.15));
   -webkit-backdrop-filter: blur(6px) saturate(170%);
   backdrop-filter: blur(6px) saturate(170%);
-  border: 1px solid rgba(255,255,255,.8);
-  box-shadow: inset 1.5px 1.5px 1px #fff, inset -1.5px -1.5px 1px rgba(255,255,255,.75), inset 0 0 16px rgba(255,255,255,.4), 0 12px 28px rgba(30,35,70,.16);
+  border: 1px solid rgba(255,255,255,.72);
+  box-shadow: inset 1.5px 1.5px 1px rgba(255,255,255,.78), inset -1.5px -1.5px 1px rgba(255,255,255,.52), inset 0 0 16px rgba(255,255,255,.16), 0 12px 28px rgba(30,35,70,.14);
   border-radius: 22px;
   color: #1b1d2b;
 }
@@ -286,7 +290,7 @@ html[data-theme="light"] .public-profile .profile-avatar-empty {
 html[data-theme="light"] .liquid-theme-toggle {
   color: #1b1d2b;
   border-color: rgba(255,255,255,.85);
-  background: rgba(255,255,255,.54);
+  background: rgba(255,255,255,.28);
 }
 
 html[data-theme="light"] .admin-liquid-shell [class*="text-white"] { color: #1b1d2b !important; }
@@ -305,7 +309,7 @@ html[data-theme="light"] .admin-liquid-shell select,
 html[data-theme="light"] .admin-liquid-shell textarea {
   color: #1b1d2b;
   border-color: rgba(255,255,255,.82);
-  background-color: rgba(255,255,255,.62);
+  background-color: rgba(255,255,255,.34);
 }
 html[data-theme="light"] .admin-liquid-shell input::placeholder,
 html[data-theme="light"] .admin-liquid-shell textarea::placeholder { color: #505260; opacity: 1; }
@@ -320,10 +324,10 @@ html[data-theme="light"] .admin-liquid-shell [class*="bg-[#191a1d]"],
 html[data-theme="light"] .admin-liquid-shell [class*="bg-white/[.015]"],
 html[data-theme="light"] .admin-liquid-shell [class*="bg-white/[.025]"],
 html[data-theme="light"] .admin-liquid-shell [class*="bg-white/[.04]"] {
-  background-color: rgba(255,255,255,.48) !important;
+  background-color: rgba(255,255,255,.2) !important;
 }
 html[data-theme="light"] .admin-liquid-shell [class*="bg-[#47263a]"] {
-  background-color: rgba(239,213,225,.82) !important;
+  background-color: rgba(239,213,225,.4) !important;
 }
 html[data-theme="light"] .admin-liquid-shell [class*="border-white/"]:not(.admin-glass) {
   border-color: rgba(27,29,43,.14) !important;
@@ -331,7 +335,7 @@ html[data-theme="light"] .admin-liquid-shell [class*="border-white/"]:not(.admin
 html[data-theme="light"] .admin-liquid-shell .admin-nav-link:hover,
 html[data-theme="light"] .admin-liquid-shell .admin-nav-link[aria-current="page"] {
   color: #1b1d2b;
-  background: rgba(255,255,255,.46);
+  background: rgba(255,255,255,.22);
   border-color: rgba(255,255,255,.82);
 }
 html[data-theme="light"] .admin-liquid-shell .admin-nav-link svg { color: #7f2349; }
