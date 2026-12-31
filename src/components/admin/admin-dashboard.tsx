@@ -88,7 +88,7 @@ export function AdminDashboard({ data, preview = false }: { data: AdminDashboard
       <header className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[.22em] text-pink-300">Platform overview</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Dashboard</h1>
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Admin Dashboard</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-white/55">A clear view of account health, licenses, catalog size, and platform activity.</p>
         </div>
         {preview ? (
